@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Villain Who Never Loses</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color-dark: #0a0a0a;
+            --text-color-dark: #e0e0e0;
+            --title-glow-dark: rgba(255, 0, 0, 0.6);
+            --modal-bg-dark: #181818;
+            --bg-color-light: #f0f0f0;
+            --text-color-light: #1a1a1a;
+            --title-color-light: #000;
+            --modal-bg-light: #ffffff;
+
+            --youtube-color: #ff0000;
+            --youtube-glow: rgba(255, 0, 0, 0.7);
+            --instagram-grad-start: #833ab4;
+            --instagram-grad-end: #fd1d1d;
+            --instagram-glow: rgba(220, 50, 150, 0.7);
+            --discord-color: #5865F2;
+            --discord-glow: rgba(88, 101, 242, 0.7);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-color-dark);
+            color: var(--text-color-dark);
+            transition: background-color 0.5s ease, color 0.5s ease;
+            text-align: center;
+        }
+
+        body.light-mode {
+            background-color: var(--bg-color-light);
+            color: var(--text-color-light);
+        }
+
+        .container {
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px var(--title-glow-dark), 0 0 20px var(--title-glow-dark);
+            transition: text-shadow 0.5s ease, color 0.5s ease;
+        }
+        
+        body.light-mode .title {
+            color: var(--title-color-light);
+            text-shadow: none;
+        }
+
+        .story {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto 2.5rem auto;
+            font-weight: 300;
+        }
+
+        .buttons-section {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            font-size: 1.2rem;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .btn:active {
+            transform: scale(0.98);
+            transition-duration: 0.1s;
+        }
+
+        .btn-youtube {
+            background-color: var(--youtube-color);
+        }
+        .btn-youtube:hover {
+            box-shadow: 0 0 25px var(--youtube-glow);
+        }
+
+        .btn-instagram {
+            background: linear-gradient(45deg, var(--instagram-grad-end), var(--instagram-grad-start));
+        }
+        .btn-instagram:hover {
+            box-shadow: 0 0 25px var(--instagram-glow);
+        }
+
+        .btn-discord {
+            background-color: var(--discord-color);
+        }
+        .btn-discord:hover {
+            box-shadow: 0 0 25px var(--discord-glow);
+        }
+
+        /* Dark/Light Mode Toggle */
+        .theme-switch-wrapper {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 34px;
+            position: relative;
+            width: 60px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: #333;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 4px;
+            content: "";
+            height: 26px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 26px;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #ccc;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Discord Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background-color: var(--modal-bg-dark);
+            margin: 15% auto;
+            padding: 30px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 400px;
+            border-radius: 15px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            animation: slideIn 0.4s;
+        }
+        
+        body.light-mode .modal-content {
+            background-color: var(--modal-bg-light);
+            border-color: #ddd;
+        }
+
+        .close-btn {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        body.light-mode .close-btn:hover,
+        body.light-mode .close-btn:focus {
+            color: #000;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--discord-color);
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .modal-note {
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+        
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        @keyframes slideIn {
+            from {transform: translateY(-50px); opacity: 0;}
+            to {transform: translateY(0); opacity: 1;}
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            .story {
+                font-size: 1rem;
+            }
+            .buttons-section {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 80%;
+                max-width: 300px;
+            }
+            .modal-content {
+                margin: 40% auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="theme-switch-wrapper">
+        <label class="theme-switch" for="checkbox">
+            <input type="checkbox" id="checkbox" />
+            <div class="slider round"></div>
+        </label>
+    </div>
+
+    <div class="container">
+        <h1 class="title">A Villain Who Never Loses</h1>
+        <p class="story">
+            My journey of how I became crazy in PvP in Minecraft — defeating and dominating servers with raw skill, becoming the WARTANK solo player. Winning Endwar, defeating insane PvPers, and taking on entire servers alone… and winning.
+        </p>
+        <div class="buttons-section">
+            <a href="https://youtube.com/@devil_sus?si=3L3zJ4r-2Sdb1HqX" target="_blank" class="btn btn-youtube">YouTube</a>
+            <a href="https://www.instagram.com/devil_sus_?igsh=eGp1azNpNTdrOHlt" target="_blank" class="btn btn-instagram">Instagram</a>
+            <a href="#" id="discordBtn" class="btn btn-discord">Discord</a>
+        </div>
+    </div>
+    
+    <!-- The Discord Modal -->
+    <div id="discordModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <p class="modal-title">DevilSuS</p>
+        <p class="modal-note">thats my dc id add me</p>
+      </div>
+    </div>
+
+    <script>
+        // --- Theme Toggler ---
+        const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+        const currentTheme = localStorage.getItem('theme');
+
+        if (currentTheme) {
+            document.body.classList.add(currentTheme);
+        
+            if (currentTheme === 'light-mode') {
+                toggleSwitch.checked = true;
+            }
+        }
+
+        function switchTheme(e) {
+            if (e.target.checked) {
+                document.body.classList.add('light-mode');
+                localStorage.setItem('theme', 'light-mode');
+            } else {
+                document.body.classList.remove('light-mode');
+                localStorage.setItem('theme', 'dark');
+            }    
+        }
+
+        toggleSwitch.addEventListener('change', switchTheme, false);
+
+        // --- Discord Modal Logic ---
+        var modal = document.getElementById("discordModal");
+        var btn = document.getElementById("discordBtn");
+        var span = document.getElementsByClassName("close-btn")[0];
+
+        // When the user clicks the button, open the modal 
+        btn.onclick = function(e) {
+          e.preventDefault(); // Prevent page from jumping to the top
+          modal.style.display = "block";
+        }
+
+        // When the user clicks on <span> (x), close the modal
+        span.onclick = function() {
+          modal.style.display = "none";
+        }
+
+        // When the user clicks anywhere outside of the modal, close it
+        window.onclick = function(event) {
+          if (event.target == modal) {
+            modal.style.display = "none";
+          }
+        }
+    </script>
+
+</body>
+</html>
